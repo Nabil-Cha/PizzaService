@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <!-- für später: CSS include -->
+    <!-- <link rel="stylesheet" href="XXX.css"/> -->
+    <!-- für später: JavaScript include -->
+    <!-- <script src="XXX.js" defer></script> -->
+    <title>Bestellung</title>
+</head>
+<body>
+
+<header>
+    <h1>Bestellung</h1>
+</header>
+
+<main>
+
+    <section>
+        <h2>Speisekarte</h2>
+
+        <article>
+            <img src="images/salami.png" alt="Pizza mit Salami" width="200" height="200">
+            <h3>Pizza Salami</h3>
+            <p>8,57 €</p>
+        </article>
+
+        <article>
+            <img src="images/margherita.png" alt="Pizza mit Tomaten und Käse" width="200" height="200">
+            <h3>Pizza Margherita</h3>
+            <p>12,50 €</p>
+        </article>
+
+        <article>
+            <img src="images/hawaii.png" alt="Pizza mit Schinken und Ananas" width="200" height="200">
+            <h3>Pizza Hawaii</h3>
+            <p>11,99 €</p>
+        </article>
+
+    </section>
+
+    <section>
+        <h2>Warenkorb</h2>
+
+        <form action="https://echo.hofmann-thomas.de" method="post">
+
+            <p>
+                <label for="adresse">Lieferadresse:</label>
+                <input
+                        type="text"
+                        id="adresse"
+                        name="adresse"
+                        placeholder="Adresse eingeben"
+                        required
+                >
+            </p>
+
+            <p>
+                <label for="warenkorb">Ausgewählte Pizzen:</label>
+                <select
+                        id="warenkorb"
+                        name="warenkorb[]"
+                        multiple
+                        size="4"
+                >
+                    <option value="1">Salami</option>
+                    <option value="2">Margherita</option>
+                    <option value="3">Hawaii</option>
+                </select>
+            </p>
+
+            <p>Gesamtpreis: 33,06 €</p>
+
+            <button type="button">Auswahl löschen</button>
+            <button type="button">Alles löschen</button>
+            <button type="submit">Bestellen</button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>
