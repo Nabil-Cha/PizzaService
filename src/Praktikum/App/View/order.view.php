@@ -1,33 +1,15 @@
 <?php
-
-$pageTitle = "Bestellung";
-$pageDescription = "Wählen und bestellen Sie Ihre Lieblingspizza bei unserem Pizzaservice.";
-$pageUrl = "http://localhost/Praktikum/order.php";
-
-$pizzas = [
-    [
-        "id" => 1,
-        "name" => "Salami",
-        "price" => "8,57 €",
-        "image" => "images/salami.png"
-    ],
-    [
-        "id" => 2,
-        "name" => "Margherita",
-        "price" => "12,50 €",
-        "image" => "images/margherita.png"
-    ],
-    [
-        "id" => 3,
-        "name" => "Hawaii",
-        "price" => "11,99 €",
-        "image" => "images/hawaii.png"
-    ]
-];
+/** @var array $pizzas */
+/** @var float|int $exampleTotal */
+/** @var string $pageTitle */
+/** @var string $message */
+/** @var string $pageDescription */
+/** @var string $pageUrl */
 ?>
 
 <!DOCTYPE html>
 <html lang="de" prefix="og: https://ogp.me/ns#">
+
 <?php require __DIR__ . "/partials/head.php"; ?>
 
 <body>
@@ -42,14 +24,14 @@ $pizzas = [
             <?php foreach ($pizzas as $pizza): ?>
 
                 <article>
-                    <img src="<?= htmlspecialchars($pizza["image"]) ?>"
-                         alt="Pizza <?= htmlspecialchars($pizza["name"]) ?>"
-                         width="200"
-                         height="200">
+                   <img src="<?= htmlspecialchars(Router::generateUrl("assets/images/" . $pizza["picture"])) ?>"
+                        alt="Pizza <?= htmlspecialchars($pizza["name"]) ?>"
+                        width="200"
+                        height="200">
 
                     <h3>Pizza <?= htmlspecialchars($pizza["name"]) ?></h3>
 
-                    <p><?= htmlspecialchars($pizza["price"]) ?></p>
+                    <p><?= number_format((float)$pizza["price"], 2, ",", ".") ?> €</p>
                 </article>
 
             <?php endforeach; ?>
@@ -59,15 +41,24 @@ $pizzas = [
         <section>
             <h2>Warenkorb</h2>
 
-            <form action="https://echo.hofmann-thomas.de" method="post">
+            <?php if ($message !== ""): ?>
+
+                <p><?= htmlspecialchars($message) ?></p>
+
+            <?php endif; ?>
+
+            <form action="<?= htmlspecialchars(Router::generateUrl("order")) ?>"
+                  method="post">
 
                 <p>
                     <label for="adresse">Lieferadresse:</label>
+
                     <input
                         type="text"
                         id="adresse"
                         name="adresse"
                         placeholder="Adresse eingeben"
+                        maxlength="200"
                         required
                     >
                 </p>
@@ -78,11 +69,12 @@ $pizzas = [
                     <select id="warenkorb"
                             name="warenkorb[]"
                             multiple
-                            size="4">
+                            size="4"
+                            required>
 
                         <?php foreach ($pizzas as $pizza): ?>
 
-                            <option value="<?= $pizza["id"] ?>">
+                            <option value="<?= (int)$pizza["id"] ?>">
                                 <?= htmlspecialchars($pizza["name"]) ?>
                             </option>
 
@@ -91,7 +83,10 @@ $pizzas = [
                     </select>
                 </p>
 
-                <p>Gesamtpreis: 33,06 €</p>
+                <p>
+                    Beispiel-Gesamtpreis:
+                    <?= number_format((float)$exampleTotal, 2, ",", ".") ?> €
+                </p>
 
                 <button type="button">Auswahl löschen</button>
                 <button type="button">Alles löschen</button>
@@ -103,7 +98,7 @@ $pizzas = [
 
     </main>
 
-<?php require __DIR__ . "/partials/footer.php"; ?>
+    <?php require __DIR__ . "/partials/footer.php"; ?>
 
 </body>
 </html>

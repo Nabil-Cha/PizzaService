@@ -1,36 +1,10 @@
 <?php
-$pageTitle = "Pizzabäcker";
-$pageDescription = "Übersicht der bestellten Pizzen und ihres Bearbeitungsstatus.";
-$pageUrl = "http://localhost/Praktikum/baker.php";
-
-$orderedPizzas = [
-    [
-        "id" => 101,
-        "name" => "Salami",
-        "status" => 0
-    ],
-    [
-        "id" => 102,
-        "name" => "Margherita",
-        "status" => 1
-    ],
-    [
-        "id" => 103,
-        "name" => "Hawaii",
-        "status" => 2
-    ],
-    [
-        "id" => 104,
-        "name" => "Salami",
-        "status" => 1
-    ]
-];
-
-$statuses = [
-    0 => "Bestellt",
-    1 => "Im Ofen",
-    2 => "Fertig"
-];
+/** @var array $orderedPizzas */
+/** @var array $statuses */
+/** @var string $message */
+/** @var string $pageTitle */
+/** @var string $pageDescription */
+/** @var string $pageUrl */
 ?>
 
 <!DOCTYPE html>
@@ -47,7 +21,20 @@ $statuses = [
         <section>
             <h2>Bestellte Pizzen</h2>
 
-            <form action="https://echo.hofmann-thomas.de" method="post">
+            <?php if ($message !== ""): ?>
+
+                <p><?= htmlspecialchars($message) ?></p>
+
+            <?php endif; ?>
+
+            <?php if (empty($orderedPizzas)): ?>
+
+                <p>Momentan sind keine bestellten Pizzen vorhanden.</p>
+
+            <?php endif; ?>
+
+            <form action="<?= htmlspecialchars(Router::generateUrl("baker")) ?>"
+                  method="post">
 
                 <?php foreach ($orderedPizzas as $pizza): ?>
 

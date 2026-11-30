@@ -1,30 +1,10 @@
 <?php
-$pageTitle = "Fahrer";
-$pageDescription = "Übersicht der auszuliefernden Bestellungen und ihres Lieferstatus.";
-$pageUrl = "http://localhost/Praktikum/driver.php";
-
-$orders = [
-    [
-        "id" => 201,
-        "address" => "Schulz, Kasinostr. 5",
-        "pizzas" => ["Salami", "Margherita", "Hawaii"],
-        "price" => "33,06 €",
-        "status" => 3
-    ],
-    [
-        "id" => 202,
-        "address" => "Müller, Rheinstr. 11",
-        "pizzas" => ["Salami", "Hawaii"],
-        "price" => "20,56 €",
-        "status" => 2
-    ]
-];
-
-$statuses = [
-    2 => "Fertig",
-    3 => "Unterwegs",
-    4 => "Geliefert"
-];
+/** @var array $orders */
+/** @var array $statuses */
+/** @var string $message */
+/** @var string $pageTitle */
+/** @var string $pageDescription */
+/** @var string $pageUrl */
 ?>
 
 <!DOCTYPE html>
@@ -41,7 +21,20 @@ $statuses = [
         <section>
             <h2>Auslieferbare Bestellungen</h2>
 
-            <form action="https://echo.hofmann-thomas.de" method="post">
+            <?php if ($message !== ""): ?>
+
+                <p><?= htmlspecialchars($message) ?></p>
+
+            <?php endif; ?>
+
+            <?php if (empty($orders)): ?>
+
+                <p>Momentan sind keine auslieferbaren Bestellungen vorhanden.</p>
+
+            <?php endif; ?>
+
+            <form action="<?= htmlspecialchars(Router::generateUrl("driver")) ?>"
+                  method="post">
 
                 <?php foreach ($orders as $order): ?>
 
@@ -54,7 +47,7 @@ $statuses = [
 
                         <p>
                             Gesamtpreis:
-                            <?= htmlspecialchars($order["price"]) ?>
+                            <?= number_format((float)$order["price"], 2, ",", ".") ?> €
                         </p>
 
                         <p>Bestellte Pizzen:</p>
