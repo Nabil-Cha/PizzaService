@@ -22,7 +22,7 @@
           content="<?= htmlspecialchars($pageUrl) ?>">
 
     <meta property="og:image"
-          content="http://localhost/Praktikum/images/salami.png">
+          content="<?= htmlspecialchars("http://localhost" . Router::generateUrl("assets/images/salami.png")) ?>">
 
     <meta property="og:image:alt"
           content="Pizza Salami">
@@ -31,8 +31,8 @@
 
     <meta property="og:locale" content="de_DE">
 
-    <!-- Favicon -->
-    <link rel="icon" href="favicon/favicon.ico">
+    <link rel="icon"
+      href="<?= htmlspecialchars(Router::generateUrl("assets/favicon/favicon.ico")) ?>">
 
     <!-- für später: CSS include -->
     <!-- <link rel="stylesheet" href="XXX.css"/> -->
